@@ -18,7 +18,7 @@ int main(void) {
     printf("%d\n", *p);
     return 0;
 }
-/* //comment the other and uncomment this to run
+/* //comment the other and uncomment this to run*/
 int *f1(int i) {
     return &i;
 }
@@ -30,4 +30,4 @@ int main(void) {
     printf("%d\n", *p);
     return 0;
 }
-*/
+

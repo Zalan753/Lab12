@@ -25,7 +25,7 @@ Write a loop that deletes the elements of the list!
 (Do NOT use recursion!) Move this loop into a function that receives the list as parameter.
 
 #4:
-Write a function that receives a list and an integer value as parameters. 
+Write a function that receives a list and an integer value as parameters.
 Insert the value as the first element of the list (at the head).
 This way the head pointer in main must change for each insertion. 
 Thus the function must either return the new head pointer, or take 
@@ -50,10 +50,11 @@ Return NULL if there is no such element.
 
 
 #include <stdlib.h>
+#include <stdio.h>
 
 typedef struct ListEl {
     int data;
-    struct ListEl *nxt;
+    struct ListEl*nxt;
 } ListEl;
 
 
@@ -74,13 +75,68 @@ ListEl *list_build(void) {
     return lis;
 }
 
+void delete(ListEl* head){
+    ListEl *p = head;
+    ListEl *q;
+    while(p != NULL){
+        q = p -> nxt;
+        free(p);
+        p = q;
+    }
+    head = NULL;
+    return;
+}
+int length_of_list(ListEl *head){
+    int length = 0;
+    ListEl *p = head;
+    while(p != NULL){
+        length++;
+        p = p -> nxt;
+    }
+    return length;
+}
+
+ListEl* list_insert_at_head(ListEl* head, int n){
+    ListEl* temp = (ListEl*)malloc(sizeof(ListEl));
+    temp -> data = n;
+    temp -> nxt = head;
+    return temp;
+}
 
 int main(void) {
     ListEl *head;
     
     head = list_build();
-    
-    //here print the list!
-    
-    return 0;   
+    ListEl *p = head;
+    while(p != NULL){
+        printf("%d ", p->data);
+        p = p->nxt;
+    }
+    int length = length_of_list(head);
+   printf("\n%d\n", length);
+   delete(head);
+   head = list_build();
+   head = list_insert_at_head(head, 25);
+   head = list_insert_at_head(head, 67);
+   head = list_insert_at_head(head, 12);
+   head = list_insert_at_head(head, 4);
+   p = head;
+    while(p != NULL){
+        printf("%d ", p->data);
+        p = p->nxt;
+    }
+    delete(head);
+    head = NULL;
+    for(int i = 0; i<10; i++){
+        int n;
+        printf("Enter a number to put it in the list!:\n");
+        scanf("%d", &n);
+        head=list_insert_at_head(head, n);
+    }
+    p = head;
+    while(p != NULL){
+        printf("%d ", p->data);
+        p = p->nxt;
+    }
+   return 0;   
 }
